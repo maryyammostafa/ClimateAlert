@@ -1,0 +1,195 @@
+@use "../abstracts" as *;
+
+header.solutions{
+    background: var(--gradient);
+    padding-block: 60px;
+    @include respond(350){
+        padding-block: 10px;
+    }
+    @include respond(850){
+        padding-block: 30px;
+    }
+    @include respond(1050){
+        padding-block: 40px;
+    }
+    .container{
+        margin-top: 120px;
+        .row{
+            .part1{
+                h2{
+                    font-size: 46px;
+                    margin-bottom: 25px;
+                    @include respond(350){
+                        font-size: 30px;
+                        text-align: center;
+                    }
+                    @include respond(450){
+                        font-size: 27px;
+                    }
+                    @include respond(650){
+                        text-align: start;
+                        font-size: 34px;
+                    }
+                    @include respond(1250){
+                        font-size: 46px;
+                    }
+                    i{
+                        color: #63BA47;
+                    }
+                    &::after{
+                        @include createEle(85%,4px);
+                        background-color: #63BA47;
+                        margin-top: 10px;
+                        @include respond(350){
+                            width: 100%;
+                        }
+                        @include respond(1050){
+                            width: 88%;
+                        }
+                        @include respond(1250){
+                            width: 90%;
+                        }
+                    }
+                }
+                p{
+                    line-height: 1.6;
+                    @include respond(350){
+                        text-align: center
+                    }
+                    @include respond(1050){
+                        text-align: start
+                    }
+                }
+            }
+            .part2{
+                @include flex;
+                .item{
+                    box-shadow: var(--shadow) 0px 0px 30px 3px;
+                    border-radius: 20px;
+                    overflow: hidden;
+                    width: 600px;
+                    @include respond(350){
+                        margin: 15px 20px;
+                    }
+                    @include respond(1050){
+                        margin: initial;
+                    }
+                    .carousel-item{
+                        img{
+                            height: 333px;
+                            object-fit: cover;
+                            overflow: hidden;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+section.text{
+    .container{
+        .part{
+            @include flex;
+            img{
+                width: 600px;
+                border-radius: 50%;
+            }
+            h3{
+                font-size: 40px;
+                margin-bottom: 30px;
+                width: fit-content;
+                @include respond(350){
+                    font-size: 30px;
+                    text-align: center;
+                    margin-inline: auto;
+                }
+                @include respond(450){
+                    font-size: 27px;
+                }
+                @include respond(650){
+                    text-align: start;
+                    font-size: 30px;
+                }
+                @include respond(850){
+                    font-size: 24px;
+                    margin-inline: initial;
+                }
+                @include respond(1050){
+                    font-size: 35px;
+                }
+                @include respond(1250){
+                    font-size: 40px;
+                }
+                &::after{
+                    @include createEle(100%,4px);
+                    background-color: #63BA47;
+                    margin-top: 10px;
+                    @include respond(350){
+                        width: 80%;
+                        margin-inline: auto;
+                    }
+                    @include respond(850){
+                        width: 100%;
+                        margin-inline: initial;
+                    }
+                    @include respond(1250){
+                        width: 100%;
+                    }
+                }
+            }
+            p{
+                font-size: 20px;
+                line-height: 1.7;
+                @include respond(350){
+                    text-align: center;
+                    font-size: 16px;
+                }
+                @include respond(850){
+                    text-align: start
+                }
+                @include respond(1050){
+                    font-size: 18px;
+                }
+            }
+        }
+    }
+}
+
+section.canDo{
+    padding-bottom: 60px;
+    overflow: hidden;
+    @include respond(350){
+        padding-top: 50px;
+    }
+    .container{
+        h3{
+            font-size: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            @include respond(350){
+                font-size: 30px;
+            }
+            @include respond(850){
+                font-size: 40px;
+            }
+        }
+        .row{
+            .part{
+                .item{
+                    background-color: var(--bg-section);
+                    text-align: center;
+                    padding: 20px;
+                    margin-block: 10px;
+                    border-radius: 20px;
+                    h5{
+                        font-size: 25px;
+                        @include respond(350){
+                            font-size: 20px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

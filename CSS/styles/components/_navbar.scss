@@ -1,0 +1,180 @@
+@use "../abstracts" as *;
+
+nav.navbar{
+    position: fixed;
+    width: 100%;
+    z-index: 10;
+    transition-duration: .5s;
+    @include respond(350){
+        padding-inline: 10px;
+    }
+    @include respond(650){
+        padding: initial;
+    }
+    &.scrolled{
+        background-color: var(--bg-nav);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        .container{
+            .navbar-brand{
+                img{
+                    width: 80px;
+                }
+                h5{
+                    font-size: 15px;
+                }
+            }
+        }
+    }
+    .container{
+        .navbar-brand{
+            text-align: center;
+            position: relative;
+            img{
+                width: 120px;
+                opacity: .8;
+                transition-duration: .5s;
+                @include respond(350){
+                    width: 80px;
+                }
+                @include respond(650){
+                    width: 100px;
+                }
+                @include respond(850){
+                    width: 120px;
+                }
+            }
+            h5{
+                @include position($t: 50%, $l: 50%);
+                transform: translate(-50%,-50%);
+                font-weight: 700;
+                font-style: italic;
+                color: var(--text-main);
+                transition-duration: .5s;
+                @include respond(350){
+                    font-size: 15px;
+                }
+                @include respond(650){
+                    font-size: 17px;
+                }
+                @include respond(850){
+                    font-size: 20px;
+                }
+            }
+        }
+        .navbar-toggler{
+            outline: none;
+            box-shadow: none;
+            border: 3px solid #264f18;
+            i{
+                color: var(--text-main);
+                margin: 2px;
+            }
+        }
+        .navbar-collapse{
+            &.show,
+            &.collapsing{
+                @include respond(350){
+                    border-radius: 10px;
+                    background-color: var(--bg-nav);
+                    -webkit-backdrop-filter: blur(10px);
+                    backdrop-filter: blur(10px);
+                }
+                @include respond(1050){
+                    background-color: transparent;
+                    -webkit-backdrop-filter: blur(0px);
+                    backdrop-filter: blur(0px);
+                }
+            }
+            ul{
+                li{
+                    margin-inline: 3px;
+                    .nav-link{
+                        font-size: 20px;
+                        font-weight: 500;
+                        transition-duration: .3s;
+                        border-radius: 10px;
+                        color: var(--text-main);
+                        @include respond(350){
+                            margin: 10px 10px 0;
+                            padding-inline: 10px;
+                            font-size: 16px;
+                        }
+                        @include respond(1050){
+                            margin: 0;
+                            padding: 8px;
+                            font-size: 20px;
+                        }
+                        &.active,
+                        &:hover:not(.theme-switch){
+                            color: #fff;
+                            background-color: #264f18;
+                        }
+                        &.theme-switch{
+                            font-size: 14px;
+                            margin-top: 2px;
+                            .switch {
+                                width: 52px;
+                                height: 26px;
+                                background: #264f18;
+                                border-radius: 999px;
+                                position: relative;
+                                transition-duration: .3s;
+                                cursor: pointer;
+                                i{
+                                    @include position($t: 50%);
+                                    transform: translateY(-50%);
+                                    color: #ffd700;
+                                    text-shadow: 0px 0px 7px rgba(255, 255, 0, 0.3);
+                                    &.light{
+                                        left: 7px;
+                                    }
+                                    &.dark{
+                                        right: 10px;
+                                    }
+                                }
+                                .thumb {
+                                    width: 22px;
+                                    height: 22px;
+                                    background: #fff;
+                                    opacity: .6;
+                                    border-radius: 50%;
+                                    @include position($t: 2px, $l: 2px, $z: 2);
+                                    transition-duration: .3s;
+                                }
+                            }
+                        }
+                    }
+                } 
+            }
+        }
+    }
+}
+
+html.dark{
+    .switch{
+        i{
+            &.light{
+                opacity: 1;
+            }
+            &.dark{
+                opacity: 0;
+            }
+        }
+        .thumb{
+            transform: translateX(26px);
+        }
+    }
+}
+html:not(.dark){
+    .switch{
+        i{
+            &.light{
+                opacity: 0;
+            }
+            &.dark{
+                opacity: 1;
+            }
+        }
+    }
+}

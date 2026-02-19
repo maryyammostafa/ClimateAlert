@@ -1,0 +1,2 @@
+// AOS initialize
+AOS.init();

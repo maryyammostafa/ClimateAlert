@@ -1,0 +1,226 @@
+@use "../abstracts" as *;
+
+header.weather{
+    padding-block: 60px;
+    position: relative;
+    @include respond(350){
+        padding-block: 10px;
+    }
+    @include respond(850){
+        padding-block: 30px;
+    }
+    @include respond(1050){
+        padding-block: 40px;
+    }
+    .container{
+        position: relative;
+        margin-top: 100px;
+        .search{
+            @include flex($j: start);
+            padding-inline: 10px;
+            margin-bottom: 20px;
+            @include respond(350){
+                width: 290px;
+                margin-inline: auto;
+                padding: 0;
+            }
+            @include respond(650){
+                width: 400px;
+            }
+            @include respond(1050){
+                width: initial;
+                margin-inline: 10px;
+            }
+            input{
+                width: 400px;
+                padding: 15px;
+                border-radius: 20px;
+                background: transparent;
+                border: 1px solid #a2a2a2;
+                color: var(--text-main);
+                @include respond(350){
+                    width: 100%;
+                }
+                @include respond(1050){
+                    width: 400px;
+                }
+                &:focus{
+                    border: none;
+                    box-shadow: var(--shadow) 0px 0px 10px;
+                }
+                &::placeholder{
+                    color: #ccc;
+                }
+            }
+            button.btn{
+                background-color: #264f18;
+                background-color: var(--text-main);
+                color: var(--bg-main);
+                padding: 15px;
+                border-radius: 15px;
+                margin-left: 15px;
+            }
+        }
+        .row.weather{
+            .part{
+                &>.item{
+                    background-color: var(--bg-section);
+                    margin-inline: 10px;
+                    padding: 30px;
+                    border-radius: 30px;
+                    box-shadow: var(--shadow) 0px 0px 8px;
+                    @include respond(350){
+                        padding: 20px;
+                        width: 290px;
+                        margin-inline: auto;
+                    }
+                    @include respond(650){
+                        width: 400px;
+                    }
+                    @include respond(850){
+                        width: initial;
+                    }
+                    @include respond(1050){
+                        margin-inline: 10px;
+                        padding: 25px;
+                    }
+                }
+                &.part1{
+                    &>.item{
+                        height: 100%;
+                        @include flex($j: space-between, $a: initial);
+                        flex-direction: column;
+                        .box{
+                            @include flex($j: space-between, $a: initial);
+                            h2{
+                                font-size: 70px;
+                                @include respond(350){
+                                    font-size: 45px;
+                                }
+                                @include respond(1050){
+                                    font-size: 55px;
+                                }
+                                @include respond(1250){
+                                    font-size: 60px;
+                                }
+                                .toggle{
+                                    cursor: pointer;
+                                }
+                            }
+                            p.feels{
+                                margin-left: 5px;
+                            }
+                            p.desc{
+                                text-transform: capitalize;
+                            }
+                            img.weatherIcon{
+                                width: 75px;
+                            }
+                        }
+                        .scroll{
+                            @include respond(350){
+                                overflow-x: auto;
+                            }
+                            @include respond(1250){
+                                overflow-x: initial;
+                            }
+                            .row.times{
+                                @include respond(350){
+                                    width: max-content;
+                                }
+                                @include respond(1250){
+                                    width: initial;
+                                }
+                                .item{
+                                    margin-block: 20px;
+                                    background-color: var(--bg-main);
+                                    text-align: center;
+                                    padding: 10px 20px;
+                                    border-radius: 20px;
+                                    h5{
+                                        font-size: 16px;
+                                        @include respond(350){
+                                            font-size: 14px;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        .row.info{
+                            .item{
+                                background-color: var(--bg-main);
+                                text-align: center;
+                                padding: 20px;
+                                border-radius: 20px;
+                                @include respond(350){
+                                    margin-top: 15px;
+                                }
+                                @include respond(850){
+                                    padding: 15px;
+                                    margin-top: 0;
+                                }
+                                h5{
+                                    @include respond(850){
+                                        font-size: 16px;
+                                    }
+                                }
+                                p{
+                                    margin: 0;
+                                    @include respond(850){
+                                        font-size: 14px;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                &.part2{
+                    .item{
+                        @include respond(350){
+                            margin-block: 20px;
+                        }
+                        @include respond(850){
+                            margin-block: 0;
+                        }
+                        h4{
+                            margin-bottom: 10px;
+                        }
+                        .forecast{
+                            @include flex($j: space-between);
+                            p{
+                                margin: 0;
+                            }
+                        }
+                        hr{
+                            margin-block: 15px;
+                            @include respond(850){
+                                margin-block: 10px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.swal2-popup{
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    width: 470px;
+    @include respond(350){
+        width: 290px;
+    }
+    @include respond(450){
+        width: 360px;
+    }
+    @include respond(650){
+        width: 470px;
+    }
+    .swal2-html-container{
+        padding: 16px 18px 0;
+    }
+    .swal2-confirm{
+        background-color: #264f18;
+    }
+}

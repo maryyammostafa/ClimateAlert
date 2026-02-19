@@ -1,0 +1,323 @@
+@use "../abstracts" as *;
+
+header.home{
+    height: 100vh;
+    background-image: url('../Images/headerBG.jpg');
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    position: relative;
+    overflow: hidden;
+    &::before{
+        @include createEle(100%,100%);
+        background-color: var(--bg-header);
+        position: relative;
+    }
+    .body{
+        @include position($t: 50%, $l:50%);
+        transform: translate(-50%,-50%);
+        h1{
+            font-size: 65px;
+            font-weight: 500;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+            span{
+                width: fit-content !important;
+            }
+            @include respond(350){
+                font-size: 22px;
+            }
+            @include respond(450){
+                font-size: 27px;
+            }
+            @include respond(650){
+                font-size: 35px;
+            }
+            @include respond(850){
+                font-size: 45px;
+            }
+            @include respond(1050){
+                font-size: 55px;
+            }
+            @include respond(1250){
+                font-size: 60px;
+            }
+        }
+    }
+}
+
+section.about{
+    padding-block: 60px;
+    .container{
+        .row{
+            .part{
+                @include flex();
+                &.part1{
+                    h3{
+                        font-size: 40px;
+                        margin-bottom: 40px;
+                        @include respond(350){
+                            font-size: 30px;
+                            text-align: center;
+                        }
+                        @include respond(850){
+                            text-align: start;
+                        }
+                        @include respond(1250){
+                            font-size: 34px;
+                        }
+                        i{
+                            color: #63BA47;
+                        }
+                        &::after{
+                            @include createEle(95%,4px);
+                            background-color: #63BA47;
+                            margin-top: 15px;
+                            @include respond(350){
+                                width: 86%;
+                                margin-inline: auto;
+                            }
+                            @include respond(850){
+                                margin-inline: initial;
+                            }
+                            @include respond(1050){
+                                width: 100%;
+                            }
+                            @include respond(1250){
+                                width: 95%;
+                                margin-inline: auto;
+                            }
+                        }
+                    }
+                    p{
+                        font-size: 18px;
+                        width: 90%;
+                        line-height: 1.8;
+                        @include respond(350){
+                            width: 100%;
+                            text-align: center;
+                        }
+                        @include respond(850){
+                            text-align: start;
+                        }
+                        @include respond(1250){
+                            width: 90%;
+                        }
+                    }
+                }
+                &.part2{
+                    .item{
+                        position: relative;
+                        img{
+                            width: 500px;
+                            border-radius: 20px;
+                            box-shadow: var(--shadow) 0px 0px 30px 3px;
+                            transition-duration: .5s;
+                            @include respond(350){
+                                width: 290px;
+                            }
+                            @include respond(650){
+                                width: 400px;
+                            }
+                            &:hover{
+                                transform: scale(1.03);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+section.cards{
+    background-color: var(--bg-section);
+    padding-block: 60px;
+    @include respond(350){
+        padding-bottom: 15px;
+    }
+    @include respond(1050){
+        padding-bottom: 60px;
+    }
+    .container{
+        .row{
+            .part{
+                .item{
+                    margin: 10px;
+                    @include respond(350){
+                        margin-block: 15px;
+                    }
+                    .box{
+                        background-color: var(--bg-main);
+                        border-radius: 15px;
+                        padding: 20px;
+                        box-shadow: rgba(0, 0, 0, 0.5) 0px 5px 30px ;
+                        transition-duration: .5s;
+                        @include respond(350){
+                            width: 290px;
+                            margin: auto;
+                        }
+                        @include respond(450){
+                            width: 320px;
+                        }
+                        @include respond(650){
+                            width: 360px;
+                        }
+                        @include respond(1050){
+                            width: initial;
+                        }
+                        img{
+                            width: 100%;
+                            height: 270px;
+                            object-fit: cover;
+                            border-radius: 10px;
+                            margin-bottom: 20px;
+                        }
+                        h4{
+                            font-weight: 600;
+                            letter-spacing: 1.2px;
+                            position: relative;
+                            width: fit-content;
+                            margin-inline: auto;
+                            &::before{
+                                @include createEle(4px,100%);
+                                @include position($l: -10px);
+                                background-color: #63BA47;
+                            }
+                            &::after{
+                                @include createEle(100%,4px);
+                                @include position($l: -10px);
+                                background-color: #63BA47;
+                            }
+                        }
+                        p{
+                            margin-block: 20px 20px;
+                        }
+                        a.btn{
+                            padding: 10px 25px;
+                            border-radius: 25px;
+                            background: linear-gradient(to right, #264f18, #5a8c5c);
+                            color: #fff;
+                            font-weight: 500;
+                        }
+                    }
+                    &:hover{
+                        .box{
+                            transform: translateY(-15px);
+                            box-shadow: rgba(0, 0, 0, 0.5) 0px 15px 50px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+section.weather{
+    background: var(--gradient);
+    padding-bottom: 60px;
+    .container{
+        .box{
+            background-color: var(--bg-main);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: rgba(0, 0, 0, 0.5) 0px 5px 30px ;
+            transition-duration: .5s;
+            @include respond(350){
+                padding: 25px;
+            }
+            @include respond(350){
+                width: 290px;
+                margin: auto;
+            }
+            @include respond(450){
+                width: 320px;
+            }
+            @include respond(650){
+                width: 360px;
+            }
+            @include respond(1050){
+                width: initial;
+            }
+            .row{
+                .part1{
+                    .item{
+                        @include flex();
+                        img{
+                            width: 200px;
+                            @include respond(350){
+                                width: 150px;
+                            }
+                        }
+                    }
+                }
+                .part2{
+                    @include flex($j: start);
+                    .item{
+                        h3{
+                            font-size: 45px;
+                            font-weight: 600;
+                            position: relative;
+                            width: fit-content;
+                            margin-bottom: 30px;
+                            @include respond(350){
+                                font-size: 35px;
+                                margin-top: 20px;
+                            }
+                            @include respond(1250){
+                                font-size: 40px;
+                            }
+                            &::before{
+                                @include createEle(4px,100%);
+                                @include position($l: -10px);
+                                background-color: #63BA47;
+                            }
+                            &::after{
+                                @include createEle(100%,4px);
+                                @include position($l: -10px);
+                                background-color: #63BA47;
+                                @include respond(350){
+                                    width: 70%;
+                                }
+                                @include respond(1050){
+                                    width: 100%;
+                                }
+                            }
+                        }
+                        .info{
+                            @include flex($j: space-between, $a: end);
+                            @include respond(350){
+                                flex-direction: column;
+                            }
+                            p{
+                                font-size: 18px;
+                                width: 60%;
+                                margin: 0;
+                                transform: translateX(-10px);
+                                @include respond(350){
+                                    width: 100%;
+                                }
+                            }
+                            a.btn{
+                                padding: 10px 25px;
+                                border-radius: 25px;
+                                background: linear-gradient(to right, #264f18, #5a8c5c);
+                                color: #fff;
+                                font-weight: 500;
+                                transform: translateY(35px);
+                                @include respond(350){
+                                    // padding: 6px 18px;
+                                    font-size: 14px;
+                                    transform: translate(18px,10px);
+                                }
+                                @include respond(1050){
+                                    font-size: 16px;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

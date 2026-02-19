@@ -1,0 +1,293 @@
+@use "../abstracts" as *;
+
+header.effects{
+    // background: var(--gradient);
+    padding-block: 60px;
+    @include respond(350){
+        padding-block: 10px;
+    }
+    @include respond(850){
+        padding-block: 30px;
+    }
+    @include respond(1050){
+        padding-block: 40px;
+    }
+    .container{
+        margin-top: 120px;
+        h2{
+            font-size: 50px;
+            margin-block: 20px 40px;
+            width: fit-content;
+            @include respond(350){
+                font-size: 30px;
+                text-align: center;
+            }
+            @include respond(450){
+                text-align: start;
+                font-size: 27px;
+                margin-inline: auto;
+            }
+            @include respond(650){
+                font-size: 34px;
+            }
+            @include respond(850){
+                margin-inline: initial;
+            }
+            @include respond(1050){
+                font-size: 40px;
+            }
+            @include respond(1250){
+                font-size: 46px;
+            }
+            &::after{
+                @include createEle(100%,4px);
+                background-color: #63BA47;
+                margin-top: 10px;
+                @include respond(350){
+                    width: 75%;
+                    margin-inline: auto;
+                }
+                @include respond(450){
+                    width: 100%;
+                    margin-inline: initial;
+                }
+            }
+            i{
+                color: #63BA47;
+            }
+        }
+        .row{
+            .part1{
+                @include flex;
+                .item{
+                    height: 100%;
+                    @include flex;
+                    background-color: var(--bg-section);
+                    border-radius: 0 40px 40px 0;
+                    padding-inline: 40px;
+                    @include respond(350){
+                        padding: 20px;
+                        border-radius: 30px;
+                    }
+                    @include respond(850){
+                        border-radius: 0 40px 40px 0;
+                    }
+                    p{
+                        font-size: 20px;
+                        margin-block: 17px;
+                        @include respond(350){
+                            font-size: 16px;
+                        }
+                        @include respond(1250){
+                            font-size: 18px;
+                        }
+                    }
+                }
+            }
+            .part2{
+                @include flex($j: start);
+                @include respond(350){
+                    display: block;
+                }
+                @include respond(850){
+                    display: flex;
+                }
+                .item{
+                    @include respond(350){
+                        margin-top: 20px;
+                    }
+                    @include respond(850){
+                        margin-top: 0;
+                    }
+                    .box{
+                        @include flex($j: start);
+                        margin: 10px;
+                        @include respond(350){
+                            transform: translate(-15px);
+                        }
+                        @include respond(850){
+                            transform: translate(0);
+                        }
+                        span{
+                            width: 50px;
+                            height: 50px;
+                            @include flex;
+                            background-color: #d8efe3;
+                            color: #212121;
+                            padding: 10px;
+                            border-radius: 50%;
+                            font-size: 18px;
+                            transform: translate(25px,-1px);
+                            @include respond(350){
+                                width: 32px;
+                                height: 32px;
+                                font-size: 16px;
+                                transform: translate(20px,-4px);
+                            }
+                            @include respond(450){
+                                width: 40px;
+                                height: 40px;
+                                font-size: 18px;
+                            }
+                            @include respond(850){
+                                width: 50px;
+                                height: 50px;
+                                transform: translate(25px,-4px);
+                            }
+                            &.even{
+                                background-color: #2a3e32;
+                                color: #fff;
+                            }
+                        }
+                        h5{
+                            background-color: #2a3e32;
+                            color: #fff;
+                            padding: 10px 30px;
+                            border-radius: 30px;
+                            width: 340px;
+                            text-align: center;
+                            @include respond(350){
+                                width: 100%;
+                                font-size: 16px;
+                            }
+                            @include respond(850){
+                                padding: 20px 27px;
+                            }
+                            @include respond(1050){
+                                padding: 15px 30px;
+                            }
+                            &.even{
+                                background-color: #d8efe3;
+                                color: #212121;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+section.qoute{
+    background-image: url(../Images/effectsBG.jpg);
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+    padding-block: 100px;
+    position: relative;
+    &::before{
+        @include createEle(100%,100%);
+        background-color: var(--bg-header);
+        background-color: rgba(0, 0, 0, .4);
+        @include position($t: 0, $l: 0)
+    }
+    h2{
+        color: #fff;
+        margin-block: 25px;
+        text-align: center;
+        font-size: 60px;
+        font-weight: 600;
+        text-shadow: 1px 1px 7px rgba(0, 0, 0, 0.5);
+        position: relative;
+        @include respond(350){
+            font-size: 22px;
+        }
+        @include respond(450){
+            font-size: 25px;
+        }
+        @include respond(650){
+            font-size: 30px;
+        }
+        @include respond(850){
+            font-size: 40px;
+        }
+        @include respond(1050){
+            font-size: 50px;
+        }
+        @include respond(1250){
+            font-size: 57px;
+        }
+    }
+}
+
+section.effectsOnHuman{
+    padding-block: 60px;
+    .container{
+        h2{
+            font-size: 50px;
+            margin-block: 20px 40px;
+            width: fit-content;
+            @include respond(350){
+                font-size: 33px;
+                text-align: center;
+            }
+            @include respond(450){
+                text-align: start;
+                font-size: 27px;
+                margin-inline: auto;
+            }
+            @include respond(650){
+                font-size: 34px;
+            }
+            @include respond(850){
+                margin-inline: initial;
+            }
+            @include respond(1050){
+                font-size: 40px;
+            }
+            @include respond(1250){
+                font-size: 46px;
+            }
+            &::after{
+                @include createEle(100%,4px);
+                background-color: #63BA47;
+                margin-top: 10px;
+                @include respond(350){
+                    width: 75%;
+                    margin-inline: auto;
+                }
+                @include respond(450){
+                    width: 100%;
+                    margin-inline: initial;
+                }
+            }
+            i{
+                color: #63BA47;
+            }
+        }
+        .row{
+            .item{
+                @include flex;
+                background-color: var(--bg-section);
+                border-radius: 40px 40px 0 0;
+                padding: 40px;
+                @include respond(350){
+                    padding: 20px;
+                    width: 280px;
+                    margin-inline: auto;
+                    margin-block: 10px;
+                    border-radius: 30px;
+                }
+                @include respond(650){
+                    width: initial;
+                }
+                @include respond(850){
+                    border-radius: 40px 40px 0 0;
+                    padding: 30px;
+                }
+                @include respond(1250){
+                    padding: 40px;
+                }
+                p{
+                    font-size: 20px;
+                    @include respond(350){
+                        font-size: 16px;
+                    }
+                    @include respond(1050){
+                        font-size: 18px;
+                    }
+                }
+            }
+        }
+    }
+}

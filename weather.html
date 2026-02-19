@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Alert</title>
+    <link rel="shortcut icon" href="Images/logo.png" type="image/x-icon">
+
+    <script src="JS/theme.js"></script>
+
+    <link rel="stylesheet" href="CSS/plugins/all.min.css">
+    <link rel="stylesheet" href="CSS/plugins/bootstrap.min.css">
+    <link rel="stylesheet" href="CSS/plugins/fonts.css">
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="Images/logo.png" class="img-fluid" alt="">
+                <h5 class="text-center">Climate Alert</h5>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars fs-2"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="causes.html">Causes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="effects.html">Effects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="solutions.html">Solutions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="weather.html">Weather</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="theme-switch nav-link">
+                            <div id="themeToggle" class="switch toggler">
+                                <i class="fa-solid fa-moon dark"></i>
+                                <span class="thumb"></span>
+                                <i class="fa-solid fa-sun light"></i>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="weather">
+        <div class="container">
+            <div class="search">
+                <input type="text" class="searchInput form-control" placeholder="Search for city...">
+                <button class="btn searchBtn" disabled>Search</button>
+            </div>
+            <div class="row weather">
+                <div class="col-md-7 col-xl-8 part part1">
+                    <div class="item">
+                        <div class="box">
+                            <div>
+                                <h3 class="cityName">---</h3>
+                                <h2 class="mainTemp">--°</h2>
+                                <p class="feels">Feels like --°</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="desc m-0">---</p>
+                                <img src="" class="img-fluid weatherIcon" alt="">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="scroll">
+                                <div class="row times"></div>
+                            </div>
+                            <div class="row info">
+                                <div class="col-md-4">
+                                    <div class="item">
+                                        <h5>Humidity</h5>
+                                        <p class="humidity">--</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="item">
+                                        <h5>Wind</h5>
+                                        <p class="wind">--</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="item">
+                                        <h5>Clouds</h5>
+                                        <p class="clouds">--</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5 col-xl-4 part part2">
+                    <div class="item">
+                        <h4>5-Day Forecast</h4>
+                        <div class="days"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <footer class="bg-dark text-white text-center py-3">
+        <p class="mb-0">© 2026 Climate Alert | Protect Our Planet</p>
+    </footer>
+
+    <div class="loading">
+        <div class="container">
+            <div class="box">
+                <div class="loader"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="JS/plugins/bootstrap.min.js"></script>
+    <script src="JS/plugins/jQuery.js"></script>
+    <script src="JS/plugins/sweetAlert.js"></script>
+    <script src="JS/functions.js"></script>
+    <script src="JS/weather.js"></script>
+    <script src="JS/main.js"></script>
+</body>
+</html>

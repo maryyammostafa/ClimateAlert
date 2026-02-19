@@ -1,0 +1,10 @@
+@use "abstracts" as *;
+
+@use "components/navbar";
+@use "components/footer";
+
+@use "pages/home-page";
+@use "pages/causes-page";
+@use "pages/effects-page";
+@use "pages/solutions-page";
+@use "pages/weather-page";
